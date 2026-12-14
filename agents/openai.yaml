@@ -1,4 +1,4 @@
 interface:
   display_name: "Seed Audio 音频生成"
   short_description: "生成对白、配乐、音效、环境声，支持参考音色/图片、时间轴和字幕"
-  default_prompt: "用 Seed Audio 1.0 根据提示词和可选参考素材生成完整音频并下载到本地"
+  default_prompt: "用 Seed Audio 1.5 根据提示词和可选参考素材生成完整音频并下载到本地"

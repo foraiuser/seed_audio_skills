@@ -1,9 +1,9 @@
 ---
 name: seed-audio
-description: Generate finished audio with Volcengine 豆包语音 Seed Audio 1.0 from one prompt, including dialogue, narration, sound effects, ambience, and music in a single pass. Use for 配音/旁白/有声书/播客/广播剧/台词对白/音效/环境声/TTS 朗读, timeline-controlled audio, multilingual audio, preset or cloned voice references, reference-audio generation, reference-image voice generation, subtitles, and AIGC watermarks. Supports pure text, up to 3 ordered audio or speaker references, or one image reference; outputs up to 120 seconds as wav/mp3/pcm/ogg_opus. Synchronous API, no polling. Requires a Speech API key, not an Ark key.
+description: Generate finished audio with Volcengine 豆包语音 Seed Audio 1.5 from one prompt, including dialogue, narration, sound effects, ambience, and music in a single pass. Use for 配音/旁白/有声书/播客/广播剧/台词对白/音效/环境声/TTS 朗读, timeline-controlled audio, multilingual audio, preset or cloned voice references, reference-audio generation, reference-image voice generation, subtitles, and AIGC watermarks. Supports pure text, up to 3 ordered audio or speaker references, or one image reference; outputs up to 120 seconds as wav/mp3/pcm/ogg_opus. Synchronous API, no polling. Requires a Speech API key, not an Ark key.
 ---
 
-# Seed Audio 1.0 音频生成
+# Seed Audio 1.5 音频生成
 
 ## DeepSeek Harness HTTP integration
 
@@ -11,7 +11,7 @@ description: Generate finished audio with Volcengine 豆包语音 Seed Audio 1.0
 
 工具不开放任意模型、端点、输出路径、远程参考 URL、TLS 开关、审计响应或凭据参数。
 
-用火山引擎「豆包语音」的 Seed Audio 1.0（音频创作模型）从一条 prompt 端到端生成完整声音场景：对白、音效、环境声、配乐**统一生成**，不再分轨拼接混音。**同步接口**，一次请求几秒~几十秒直接返回音频，无需轮询。纯 Python 标准库实现，无需安装 SDK。
+用火山引擎「豆包语音」的 Seed Audio 1.5（音频创作模型，默认模型 `seed-audio-1.5`，可用 `--model seed-audio-1.0` 回退）从一条 prompt 端到端生成完整声音场景：对白、音效、环境声、配乐**统一生成**，不再分轨拼接混音。**同步接口**，一次请求几秒~几十秒直接返回音频，无需轮询。纯 Python 标准库实现，无需安装 SDK。
 
 ## 适用场景
 
@@ -193,6 +193,7 @@ python3 scripts/seed_audio.py generate \
 
 | 参数 | 默认 | 说明 |
 |------|------|------|
+| `--model` | seed-audio-1.5 | 模型 ID；可选 `seed-audio-1.5`（默认）或 `seed-audio-1.0` |
 | `--prompt` / `--prompt-file` | 必填其一 | 提示词；音频导演式描述或待朗读文本，≤3000 字 |
 | `--strict-tts` | 关 | 包裹提示词强制逐字朗读、不续写（纯 TTS 场景）|
 | `--speaker` | — | 音色 ID，可重复，最多 3 个（计入音频参考数）；用 `voices` 命令搜 ID |

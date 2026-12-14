@@ -1,4 +1,4 @@
-# Seed Audio 1.0 音频生成 — API 参考
+# Seed Audio 1.5 音频生成 — API 参考
 
 火山引擎「豆包语音」音频创作接口。`scripts/seed_audio.py` 已封装以下调用，通常无需手写。
 
@@ -70,7 +70,8 @@ Seed Audio `/tts/create` 没有方言参数。可靠方言控制需使用豆包 
 ## 模型
 | 模型 ID（请求体 `model`）| 说明 |
 |---------|------|
-| `seed-audio-1.0` | 豆包音频生成模型 1.0（Seed Audio 1.0，本 skill 默认）|
+| `seed-audio-1.5` | 豆包音频生成模型 1.5（Seed Audio 1.5，本 skill 默认）|
+| `seed-audio-1.0` | 豆包音频生成模型 1.0（上一版，仍可用）|
 
 能力：一条 prompt 端到端生成对白/音效/环境声/配乐；文本、参考音频（1~3）、
 参考图多模态输入；18 种官方列明语言；自然语言时间轴控制；单次输出 ≤120 秒。
@@ -88,7 +89,7 @@ Seed Audio `/tts/create` 没有方言参数。可靠方言控制需使用豆包 
 ## 请求体字段
 ```json
 {
-  "model": "seed-audio-1.0",
+  "model": "seed-audio-1.5",
   "text_prompt": "深夜便利店的广播剧：@音频1 用疲惫的语气说“欢迎光临”，门铃叮咚，背景有冰柜嗡嗡声",
   "references": [
     { "speaker": "zh_female_qingxinnvsheng_uranus_bigtts" }
@@ -110,7 +111,7 @@ Seed Audio `/tts/create` 没有方言参数。可靠方言控制需使用豆包 
 
 | 字段 | 类型 | 必选 | 说明 |
 |------|------|------|------|
-| `model` | string | 是 | 模型 ID，`seed-audio-1.0` |
+| `model` | string | 是 | 模型 ID，`seed-audio-1.5`（默认）或 `seed-audio-1.0` |
 | `text_prompt` | string | 是 | 提示词/待朗读文本，≤3000 字。用 `@音频1`/`@音频2`/`@音频3` 引用参考音频（按 `references` 中音频类元素的加入顺序编号）|
 | `references` | array | 否 | 参考素材数组，元素见下节；不传即纯文生音频 |
 | `audio_config` | object | 否 | 输出配置，见下 |
@@ -198,7 +199,7 @@ Seed Audio `/tts/create` 没有方言参数。可靠方言控制需使用豆包 
 
 官方导航中“音频生成”产品目录当前只有 `2550782` 这一条非流式 HTTP 接口。同步流式
 TTS、异步长文本 TTS、声音复刻训练、音色设计和音色管理属于豆包语音的其他独立产品
-能力，不应误称为 Seed Audio 1.0 音频生成接口。
+能力，不应误称为 Seed Audio 音频生成接口。
 
 方言是例外路由：为避免提示词伪控制，本 skill 额外封装豆包 TTS 2.0 文档
 `2528925` 的 `explicit_dialect`，命令为 `dialect`。

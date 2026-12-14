@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed Audio 1.0 音频生成 CLI（火山引擎 豆包语音，纯标准库实现）。
+"""Seed Audio 1.5 音频生成 CLI（火山引擎 豆包语音，纯标准库实现）。
 
 功能：
     config    保存 / 查看 API Key（存到 ~/.trae/state/seed-audio/config.json）
@@ -37,7 +37,8 @@ import urllib.parse
 DEFAULT_BASE_URL = "https://openspeech.bytedance.com"
 DEFAULT_CREATE_PATH = "/api/v3/tts/create"
 DEFAULT_TTS_PATH = "/api/v3/tts/unidirectional"
-DEFAULT_MODEL = "seed-audio-1.0"
+DEFAULT_MODEL = "seed-audio-1.5"
+AVAILABLE_MODELS = ("seed-audio-1.5", "seed-audio-1.0")
 DEFAULT_DIALECT_SPEAKER = "zh_female_vv_uranus_bigtts"
 
 MAX_TEXT_PROMPT_CHARS = 3000
@@ -459,6 +460,7 @@ def cmd_voices(args) -> None:
 def cmd_capabilities(args) -> None:
     capabilities = {
         "model": DEFAULT_MODEL,
+        "available_models": list(AVAILABLE_MODELS),
         "endpoint": _endpoint(DEFAULT_BASE_URL, DEFAULT_CREATE_PATH),
         "protocol": "HTTP 非流式，同步返回",
         "max_output_seconds": 120,
@@ -502,7 +504,7 @@ def cmd_capabilities(args) -> None:
     if args.json:
         print(json.dumps(capabilities, ensure_ascii=False, indent=2))
         return
-    print("Seed Audio 1.0 能力")
+    print(f"Seed Audio 能力（默认模型 {DEFAULT_MODEL}）")
     print("- 完整声音场景：对白、音效、环境声、配乐一次生成")
     print("- 三种模式：纯文本 / 参考音频或音色 / 参考图片")
     print("- 18 种语言；自然语言时间轴控制；最长 120 秒")
@@ -643,6 +645,9 @@ def cmd_dialect(args) -> None:
 # 组装请求体
 # --------------------------------------------------------------------------- #
 def build_payload(args) -> dict:
+    if args.model not in AVAILABLE_MODELS:
+        print(f"⚠️ 未登记的模型 ID：{args.model}；已登记：{', '.join(AVAILABLE_MODELS)}。仍按原样发送。",
+              file=sys.stderr)
     if args.prompt and args.prompt_file:
         sys.exit("❌ --prompt 和 --prompt-file 互斥，只能提供一个。")
     prompt = args.prompt
@@ -761,7 +766,7 @@ def resolve_output_path(args) -> str:
 # CLI
 # --------------------------------------------------------------------------- #
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Seed Audio 1.0 音频生成 CLI（豆包语音）")
+    ap = argparse.ArgumentParser(description="Seed Audio 1.5 音频生成 CLI（豆包语音）")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     # config
@@ -858,7 +863,8 @@ def main() -> None:
                     help="保存路径或文件名（不填则自动命名 seed_audio_<时间>.<格式>）")
     pg.add_argument("--output-dir", default=None,
                     help="输出目录（临时覆盖 config 里的默认目录；--output 为纯文件名时存到这里）")
-    pg.add_argument("--model", default=DEFAULT_MODEL, help=f"模型 ID，默认 {DEFAULT_MODEL}")
+    pg.add_argument("--model", default=DEFAULT_MODEL,
+                    help=f"模型 ID，默认 {DEFAULT_MODEL}；可选 {', '.join(AVAILABLE_MODELS)}")
     pg.add_argument("--api-key", help="临时指定 API Key")
     pg.add_argument("--app-id", help="旧版控制台 App ID（须配合 --access-key）")
     pg.add_argument("--access-key", help="旧版控制台 Access Key（须配合 --app-id）")

@@ -1,6 +1,6 @@
 # seed_audio_skills
 
-火山引擎豆包语音 Seed Audio 1.0 的 Agent Skill：用一段提示词生成对白、旁白、音效、环境声和音乐，输出音频文件。
+火山引擎豆包语音 Seed Audio 1.5 的 Agent Skill：用一段提示词生成对白、旁白、音效、环境声和音乐，输出音频文件。默认模型 `seed-audio-1.5`，可用 `--model seed-audio-1.0` 回退到上一版。
 
 - 技能入口：`SKILL.md`
 - 调用脚本：`scripts/seed_audio.py`
