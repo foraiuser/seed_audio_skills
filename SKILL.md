@@ -5,9 +5,9 @@ description: Generate finished audio with Volcengine 豆包语音 Seed Audio 1.5
 
 # Seed Audio 1.5 音频生成
 
-## DeepSeek Harness HTTP integration
+## 宿主集成（HTTP / 机器人）
 
-通过本地 DSH HTTP / 飞书机器人使用时，调用模型可见的 `seed_audio` 工具；不要通过 Bash 调用脚本。工具支持文字生成音频，以及工作区内的参考音频或参考图片；输出固定保存到 `outputs/seed-audio`，并由飞书桥接作为语音或文件返回。凭据由服务端管理，不要向飞书用户索取或回显 Speech API Key。
+通过宿主服务或聊天机器人集成使用时，优先调用模型可见的 `seed_audio` 工具；不要通过 Bash 调用脚本。工具支持文字生成音频，以及工作区内的参考音频或参考图片；输出固定保存到 `outputs/seed-audio`，由集成层作为语音或文件返回。凭据由服务端管理，不要向终端用户索取或回显 Speech API Key。
 
 工具不开放任意模型、端点、输出路径、远程参考 URL、TLS 开关、审计响应或凭据参数。
 
@@ -40,7 +40,7 @@ description: Generate finished audio with Volcengine 豆包语音 Seed Audio 1.5
 
 ## 第一步（独立 CLI 使用时必做）：配置 API Key
 
-独立运行 Python CLI 时先确认 API Key 已配置；通过本地 DSH HTTP / 飞书服务调用时由服务端读取既有配置，不要每次向终端用户索取密钥。
+独立运行 Python CLI 时先确认 API Key 已配置；通过服务端集成调用时由服务端读取既有配置，不要每次向终端用户索取密钥。
 
 检查 / 配置：
 ```bash
